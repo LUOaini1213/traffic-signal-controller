@@ -10,7 +10,7 @@ controller.
 **Result in brief** (280 SUMO runs, 10 paired seeds per scenario, numbers from
 `results/results.json`): against a Webster fixed-time plan it cuts mean delay by 3.6 s/veh
 (16.0 %) at low demand and 3.6 s/veh (11.9 %) at asymmetric demand, but is 92.0 s/veh (30.3 %)
-worse at saturation, where every phase maxes out. Against SUMO's own actuated controller with
+worse at saturation, where almost every phase maxes out. Against SUMO's own actuated controller with
 the same detectors and call logic, no mean-delay difference is measurable in any of the 5
 scenarios. The independent auditor recorded 0 violations in all 280 runs. Limits: one simulated
 junction, synthetic Poisson demand, untuned max greens; the tables were produced at commit
@@ -248,7 +248,8 @@ in [the review notes](docs/REVIEW_20261003.md).
 Provenance: `results/results.json` and `results/results.md` were last written by commit
 `85aea6d` (2026-09-28). Since then the experiment harness (`apps/tsc_sumo.cpp`), the controller
 (`src/actuated.cpp`, `src/sequencer.cpp`, `src/runtime.cpp`, `src/pipeline.cpp`) and the
-`sim/` scripts used for the study are unchanged. What did change: replay CSV parsing in the CLI,
+`sim/` scripts used for the study are unchanged, except that `sim/demand.py` now creates its
+output directory. What did change: replay CSV parsing in the CLI,
 `DetectorMonitor::force_fault` (a lost feed now upgrades an existing stuck-on/off fault), and
 `SafetyGuard` clamping repeated or backward timestamps. The study has not been re-run on the
 current code, so whether those changes alter any number is untested. The numbers in this
@@ -369,7 +370,7 @@ auditor flags that opening green, as it should.)
 
 * **Saturated demand (1600 veh/h per approach): it loses clearly to the fixed-time plan.**
   Delay is 92.0 s/veh (30.3 %) worse than the Webster plan and throughput 302 [281, 323] veh/h
-  lower. Once demand exceeds what the max greens can serve, every phase maxes out (91 max-outs
+  lower. Once demand exceeds what the max greens can serve, almost every phase maxes out (91 max-outs
   vs 6 gap-outs per hour) and the controller turns into a fixed-time plan whose splits are the
   configured max greens (45/20/45/20 s, a 150 s cycle). Webster uses the same 150 s cycle but
   splits it by demand (47.5/17.5/47.5/17.5 s), which moves more through traffic. In delay by
